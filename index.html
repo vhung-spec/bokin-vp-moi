@@ -58,7 +58,7 @@ a{color:var(--blue)}
 .legend .lr{border:0;border-top:2px dashed var(--walk);height:0;vertical-align:3px}
 .legend .lv{border:0;height:4px;background:var(--granite);opacity:.5;vertical-align:3px}
 figcaption{font-size:13px;color:var(--mute);margin-top:6px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
 .tabs button{font:600 15px/1.2 var(--f);color:var(--ink);background:var(--bg);border:0;border-left:1.5px solid var(--ink);min-height:48px;padding:6px 8px;cursor:pointer}
 .tabs button:first-child{border-left:0}
 .tabs button:hover{background:var(--soft)}
@@ -115,7 +115,7 @@ ol.q{padding-left:22px;margin:0}
 ol.q li{margin:10px 0;max-width:72ch}
 footer{font-size:14px;color:var(--mute)}
 .x{}@media(max-width:900px){.bud>div:first-child{position:static}.tophead,.planner,.two,.bud{grid-template-columns:minmax(0,1fr)}.planfig{position:static}.tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pc,.tech{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px;padding:6px 4px}.gantt{grid-template-columns:minmax(0,1fr)}.gantt>div.t{border-bottom:0;padding-bottom:0}.gantt .t.hd{display:none}.stack td:first-child{font-weight:700;justify-content:flex-start;text-align:left}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:empty{display:none}}
+@media(max-width:600px){.pc,.tech{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px;padding:6px 4px}.tabs .sep{display:none}.tabs .ds{display:block;font-weight:500}.gantt{grid-template-columns:minmax(0,1fr)}.gantt>div.t{border-bottom:0;padding-bottom:0}.gantt .t.hd{display:none}.stack td:first-child{font-weight:700;justify-content:flex-start;text-align:left}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:empty{display:none}}
 svg text{font-family:var(--f)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -124,7 +124,7 @@ svg text{font-family:var(--f)}
 <header class="band top">
  <div class="wrap tophead">
   <div>
-   <h1>Văn phòng mới cho 12 người: mặt bằng đo từ ảnh và hai cách bố trí</h1>
+   <h1>Văn phòng mới cho 12 người: mặt bằng đo từ ảnh và ba cách bố trí</h1>
    <p class="lead">Sàn rộng khoảng 5,8&nbsp;m. Vùng làm việc chính từ mặt tiền tới sảnh thang máy sâu 6,0&nbsp;m, cộng một hốc khoảng 2,4 × 2,6 m cạnh sảnh: tổng cộng chừng 40&nbsp;m² dùng được. Với 12 nhân viên, mỗi người còn khoảng 3&nbsp;m²: chật nhưng xếp được. Đề xuất PA2: 12 chỗ và phòng Giám đốc khoảng 7,5&nbsp;m² ở góc trái mặt tiền, kiêm tiếp khách và phỏng vấn; sảnh thang máy để mở, không lắp cửa kính.</p>
   </div>
   <dl class="kpis">
@@ -149,8 +149,9 @@ svg text{font-family:var(--f)}
   <div class="sheet">
    <div class="tabs" role="tablist" aria-label="Phương án">
     <button role="tab" id="t-hien-trang" data-o="hien-trang">Hiện trạng</button>
-    <button role="tab" id="t-pa1" data-o="pa1">PA1 · Mở 14 chỗ</button>
-    <button role="tab" id="t-pa2" data-o="pa2">PA2 · 12 + GĐ</button>
+    <button role="tab" id="t-pa1" data-o="pa1">PA1<span class="sep"> · </span><span class="ds">Mở 14 chỗ</span></button>
+    <button role="tab" id="t-pa2" data-o="pa2">PA2<span class="sep"> · </span><span class="ds">Bàn dọc</span></button>
+    <button role="tab" id="t-pa3" data-o="pa3">PA3<span class="sep"> · </span><span class="ds">Bàn ngang</span></button>
    </div>
    <div id="detail" role="tabpanel" aria-live="polite"></div>
   </div>
@@ -178,9 +179,9 @@ svg text{font-family:var(--f)}
 
 <section id="so-sanh" class="band">
  <div class="wrap">
-  <h2>So sánh nhanh: PA2 đủ 12 chỗ mà Giám đốc vẫn có phòng riêng</h2>
+  <h2>So sánh nhanh: PA2 và PA3 đều đủ 12 chỗ và có phòng Giám đốc, khác cách xếp khu bên phải</h2>
   <div class="scroll"><table class="cmp stack">
-   <thead><tr><th></th><th>PA1 · Mở 14 chỗ</th><th>PA2 · 12 chỗ + phòng GĐ (đề xuất)</th></tr></thead>
+   <thead><tr><th></th><th>PA1 · Mở 14 chỗ</th><th>PA2 · Bàn dọc (đề xuất)</th><th>PA3 · Bàn ngang</th></tr></thead>
    <tbody id="ctab"></tbody>
   </table></div>
  </div>
@@ -192,7 +193,7 @@ svg text{font-family:var(--f)}
   <div class="bud">
    <div>
     <div class="lbl">Phương án</div>
-    <div class="seg" id="sopt"><button data-v="pa1">PA1</button><button data-v="pa2">PA2</button></div>
+    <div class="seg" id="sopt"><button data-v="pa1">PA1</button><button data-v="pa2">PA2</button><button data-v="pa3">PA3</button></div>
     <div class="lbl">Mức hoàn thiện</div>
     <div class="seg" id="stier"><button data-v="0">Tiết kiệm</button><button data-v="1">Tiêu chuẩn</button><button data-v="2">Cao cấp</button></div>
     <div class="total" id="btot"></div>
@@ -248,11 +249,16 @@ const OPT={
   ok:['Nhiều chỗ nhất: đủ 12 người và còn 2 chỗ dự phòng, mọi chỗ đều ở vùng có cửa sổ.','Rẻ nhất vì không cần vách kính.'],
   no:['Không có phòng kín: Giám đốc ngồi chung, phỏng vấn ở góc họp mở.','Rất chật (≈ 2,9 m²/người): khi mọi người đã ngồi, lối dọc giữa các dãy chỉ còn ≈ 0,5 m; cần thảm và tấm tiêu âm.','Hai dãy sát tường ngồi quay mặt vào tường.'],
   fit:'đội cần nhiều chỗ ngồi nhất, Giám đốc chấp nhận ngồi chung.'},
- pa2:{name:'PA2 · 12 chỗ + phòng GĐ',pick:1,big:'1 + 12',unit:'chỗ',sub:'≈ 3,1 m²/người tính cả GĐ · phòng GĐ ≈ 7,5 m² có cửa sổ, kiêm tiếp khách và phỏng vấn',
+ pa2:{name:'PA2 · 12 chỗ + phòng GĐ, bàn dọc',pick:1,big:'1 + 12',unit:'chỗ',sub:'≈ 3,1 m²/người tính cả GĐ · phòng GĐ ≈ 7,5 m² có cửa sổ, kiêm tiếp khách và phỏng vấn',
   list:['Phòng GĐ ≈ 7,5 m² ở góc trái mặt tiền, thay góc tiếp khách: có cửa sổ và điều hòa 1. Vách kính lượn chừa khoảng trống trước cửa ban công.','Cửa phòng GĐ mở ở cạnh ngắn phía ban công, để vách kính dài bên phải kê được 2 bàn.','Trong phòng: bàn 1,2 m, ghế GĐ tựa lưng tường đặc, nhìn ra cửa; 2 ghế cho ứng viên; sofa 2 chỗ và bàn trà để tiếp khách. Vách dán decal mờ từ 0,3 đến 1,8 m.','12 chỗ: 4 chỗ sau phòng GĐ (2 bàn quay vào vách kính, 2 bàn quay vào tường thang máy, chung một lối ở giữa); 2 bàn kê sát vách kính bên phải phòng GĐ; 4 bàn sát tường phải; 2 bàn trong hốc, quay vào tường WC.','Lối đi: từ thang máy qua sảnh (0,9 m) ra lối chính rộng ≈ 2,1 m. Rẽ trái vào lối chung của 4 chỗ sau phòng GĐ; đi thẳng lên lối dọc tường phải (≈ 0,7 m khi mọi người đã ngồi) tới cửa ban công và cửa phòng GĐ. Từ sảnh rẽ phải vào hốc tới pantry và 2 bàn trong hốc; đi thẳng cuối sảnh tới WC, thang bộ.','Sảnh để mở, không lắp cửa kính. Pantry trong hốc; tủ hồ sơ kèm máy in ở cuối dãy bàn phải.'],
   ok:['Đủ 12 chỗ mà Giám đốc vẫn có phòng riêng, sáng, để tiếp khách và phỏng vấn.','Không bàn nào quay mặt ra mặt tiền, nên không chói màn hình.'],
   no:['Rất chật: khi mọi người đã ngồi, lối dọc tường phải còn ≈ 0,7 m; lối chung của 4 chỗ sau phòng GĐ còn ≈ 0,4 m, người ngồi trong phải nhờ người ngồi ngoài kéo ghế vào.','2 chỗ trong hốc không có cửa sổ. Nếu cửa WC mở ra hốc thì phải dời 2 bàn này.','Không có phòng họp riêng; khách và ứng viên đi ngang khu làm việc tới phòng GĐ.','Điều hòa 1 nằm trong phòng GĐ, nên khu làm việc cần thêm một máy ≈ 18.000 BTU (khung nét đứt).'],
-  fit:'12 nhân viên làm việc tại chỗ, Giám đốc cần phòng riêng để tiếp khách và phỏng vấn.'}
+  fit:'12 nhân viên làm việc tại chỗ, Giám đốc cần phòng riêng để tiếp khách và phỏng vấn.'},
+ pa3:{name:'PA3 · 12 chỗ + phòng GĐ, bàn ngang',big:'1 + 12',unit:'chỗ',sub:'≈ 3,1 m²/người tính cả GĐ · khu bên phải xếp bàn thành hàng ngang, quay về phía mặt tiền',
+  list:['Giống PA2: phòng GĐ ≈ 7,5 m² ở góc trái mặt tiền và 4 chỗ sau phòng GĐ.','Khu bên phải: 7 chỗ xếp thành 4 hàng ngang, mỗi hàng 2 bàn 1,1 m; hàng đầu chỉ 1 bàn để chừa trống trước cửa ban công. Mọi người ngồi quay mặt về phía mặt tiền.','Lối đi chính rộng 0,9 m chạy dọc vách kính phòng GĐ, từ sảnh lên thẳng cửa ban công và cửa phòng GĐ. Không có ghế nào lấn ra lối này nên lúc nào cũng thông.','Bàn trong (sát tường phải) đi vào bằng lối sau lưng ghế bàn ngoài: khi người bàn ngoài đã ngồi chỉ còn ≈ 0,25 m.','Hốc chỉ còn 1 bàn. Pantry và tủ hồ sơ kèm máy in dồn vào tường phải của hốc.'],
+  ok:['Lối đi tới phòng GĐ và ban công rộng 0,9 m, luôn thông: khách và ứng viên không phải lách qua lưng ghế.','Khu bên phải thêm được 1 chỗ, nên hốc không cửa sổ chỉ còn 1 bàn.'],
+  no:['Cả khu bên phải ngồi quay mặt ra cửa sổ: ban ngày màn hình bị ngược sáng, bắt buộc có rèm cuốn hoặc sáo che.','Người ngồi sau nhìn thấy màn hình người ngồi trước; ngồi như lớp học, ít riêng tư.','Vào bàn trong phải lách sau ghế bàn ngoài (≈ 0,25 m khi đã ngồi).','Lối chung của 4 chỗ sau phòng GĐ vẫn hẹp như PA2 (≈ 0,4 m).'],
+  fit:'muốn lối đi tới phòng GĐ và ban công thông thoáng, ít chỗ ngồi trong hốc, và chấp nhận ngồi quay ra cửa sổ có rèm.'}
 };
 /* plan geometry, metres: x from left wall (lift side) to right wall, y from facade going back */
 const X0=-0.8,X1=6.45,Y0=-1.3,Y1=10.4;
@@ -280,7 +286,18 @@ const ITEMS={
  B('cab',5.2,6.35,0.6,0.9,'Pantry',-90),D(3.6,8.0,1.1,0.6),D(4.7,8.0,1.1,0.6),C(4.15,7.62),C(5.25,7.62),
  RT([[2.4,7.0],[2.89,7.0],[2.89,4.55],[4.25,4.55],[4.25,0.45],[2.15,0.45],[2.15,1.35]],1),RT([[2.89,4.55],[0.35,4.55]],1),RT([[3.1,0.45],[3.1,-0.35]],1),RT([[2.89,6.65],[4.75,6.65]],1),RT([[2.89,7.0],[2.89,9.45]],1),
  Tx(2.42,2.45,'Phòng GĐ',-90,'sm'),Tx(2.62,7.9,'Sảnh mở',-90,'sm'),
- WT(3.15,8.3,'0,9 m',-90),WT(3.6,5.3,'2,1 m'),WT(4.25,2.2,'0,7 m',-90),WT(1.25,4.55,'0,4 m'),WT(3.75,0.2,'0,9 m')]
+ WT(3.15,8.3,'0,9 m',-90),WT(3.6,5.3,'2,1 m'),WT(4.25,2.2,'0,7 m',-90),WT(1.25,4.55,'0,4 m'),WT(3.75,0.2,'0,9 m')],
+ pa3:[Z('meet',0,0,1.5,0.9),Z('meet',0,0.9,2.7,2.3),Z('work',0,3.2,2.45,2.7),Z('work',4.65,0.1,1.15,1.35),Z('work',3.55,1.55,2.25,4.2),Z('work',3.46,7.3,1.3,1.3),
+ W(2.45,5.95,0.88,3.95),W(3.33,5.95,1.87,1.42),W(4.7,7.38,0.65,1.2),W(2.45,3.2,1.15,2.75),W(2.7,0.9,0.9,2.3),W(0,4.34,2.45,0.42),W(1.5,0,3.2,0.9),W(3.6,0.9,1.1,0.7),W(3.6,2.79,1.4,0.26),W(3.6,4.24,1.4,0.26),W(3.6,5.69,2.0,0.26),W(1.75,0.9,0.95,0.85),W(0.1,1.25,1.65,0.5),
+ G(1.5,0,1.5,0.9),G(1.5,0.9,1.75,0.9),G(2.55,0.9,2.7,0.9),G(2.7,0.9,2.7,3.2),G(2.7,3.2,0,3.2),{t:'door',hx:1.75,hy:0.9,ex:2.55,ey:0.9,ox:1.75,oy:1.7},
+ B('sofa',0.1,0.15,0.75,1.1),B('table',1.0,0.45,0.45,0.65),D(0.85,1.75,0.6,1.2),Tx(1.15,2.35,'GĐ'),C(0.42,2.35),C(1.85,2.05),C(1.85,2.65),
+ D(0.05,3.2,1.2,0.6),D(1.25,3.2,1.2,0.6),C(0.65,4.1),C(1.85,4.1),D(0,5.3,0.98,0.6),D(0.98,5.3,0.98,0.6),C(0.49,5.0),C(1.47,5.0),
+ D(4.7,0.15,1.1,0.6),C(5.25,1.1),D(3.6,1.6,1.1,0.6),D(4.7,1.6,1.1,0.6),C(4.15,2.55),C(5.25,2.55),D(3.6,3.05,1.1,0.6),D(4.7,3.05,1.1,0.6),C(4.15,4.0),C(5.25,4.0),D(3.6,4.5,1.1,0.6),D(4.7,4.5,1.1,0.6),C(4.15,5.45),C(5.25,5.45),
+ {t:'acn',x:5.64,y:0.95,w:0.16,h:0.9},
+ B('cab',5.2,6.35,0.6,0.9,'Pantry',-90),B('cab',5.35,7.3,0.45,1.25,'Tủ, in',-90),D(3.6,8.0,1.1,0.6),C(4.15,7.62),
+ RT([[2.4,7.0],[2.89,7.0],[2.89,5.6],[3.15,5.6],[3.15,0.45],[2.15,0.45],[2.15,1.35]],1),RT([[3.15,4.55],[0.35,4.55]],1),RT([[3.15,0.45],[3.15,-0.35]],1),RT([[2.89,6.65],[4.75,6.65]],1),RT([[2.89,7.0],[2.89,9.45]],1),
+ Tx(2.42,2.45,'Phòng GĐ',-90,'sm'),Tx(2.62,7.9,'Sảnh mở',-90,'sm'),
+ WT(3.15,8.3,'0,9 m',-90),WT(3.42,2.0,'0,9 m',-90),WT(1.25,4.55,'0,4 m'),WT(4.45,2.92,'0,25 m'),WT(2.3,0.2,'0,9 m')]
 };
 const box=$('#planbox'),svg=$('#plan');
 let cur='pa2';
@@ -333,28 +350,28 @@ function draw(){
  svg.innerHTML=o;
 }
 const ro=new ResizeObserver(draw);ro.observe(box);addEventListener('resize',draw);
-/* budget: qty per [pa1,pa2], price per tier [economy,standard,premium] in million VND */
+/* budget: qty per [pa1,pa2,pa3], price per tier [economy,standard,premium] in million VND */
 const BUD=[
- ['Bàn nhân viên 1,0–1,2 × 0,6 m kèm hộc di động',[14,12],[1.6,2.8,5]],
- ['Ghế nhân viên',[14,12],[1,2.2,5.5]],
- ['Vách ngăn bàn, máng đi dây',[14,12],[0.4,0.8,1.5]],
- ['Bộ bàn ghế Giám đốc, tủ thấp',[0,1],[10,22,45]],
- ['Bàn họp',[1,0],[2.5,5,10]],
- ['Ghế họp, ghế khách',[4,2],[0.7,1.4,3]],
- ['Sofa 2 chỗ, bàn trà (trong phòng GĐ)',[0,1],[5,10,22]],
- ['Vách kính cường lực 10 mm (m²)',[0,20],[1.1,1.5,2.2]],
- ['Cửa kính và phụ kiện',[0,1],[3,5,9]],
- ['Decal mờ, rèm cho phòng GĐ',[0,1],[1,2,4]],
- ['Tủ hồ sơ, tủ cao',[2,1],[2.5,4.5,8]],
- ['Góc pantry: kệ, cây nước, tủ lạnh mini',[1,1],[4,8,15]],
- ['Rèm chống chói mặt tiền (m²)',[10,10],[0.35,0.6,1.2]],
- ['Điện: ổ cắm, máng sàn, CB (trọn gói, 12–14 chỗ)',[1,1],[10,18,30]],
- ['Mạng: router, switch 16–24 cổng, wifi, dây Cat6',[1,1],[5,10,20]],
- ['Điều hòa bổ sung ≈ 18.000 BTU cho khu làm việc',[1,1],[11,16,24]],
- ['Logo, cây xanh, trang trí',[1,1],[3,8,18]],
- ['Thảm lót ghế, vận chuyển, vệ sinh',[1,1],[2,4,7]]
+ ['Bàn nhân viên 1,0–1,2 × 0,6 m kèm hộc di động',[14,12,12],[1.6,2.8,5]],
+ ['Ghế nhân viên',[14,12,12],[1,2.2,5.5]],
+ ['Vách ngăn bàn, máng đi dây',[14,12,12],[0.4,0.8,1.5]],
+ ['Bộ bàn ghế Giám đốc, tủ thấp',[0,1,1],[10,22,45]],
+ ['Bàn họp',[1,0,0],[2.5,5,10]],
+ ['Ghế họp, ghế khách',[4,2,2],[0.7,1.4,3]],
+ ['Sofa 2 chỗ, bàn trà (trong phòng GĐ)',[0,1,1],[5,10,22]],
+ ['Vách kính cường lực 10 mm (m²)',[0,20,20],[1.1,1.5,2.2]],
+ ['Cửa kính và phụ kiện',[0,1,1],[3,5,9]],
+ ['Decal mờ, rèm cho phòng GĐ',[0,1,1],[1,2,4]],
+ ['Tủ hồ sơ, tủ cao',[2,1,1],[2.5,4.5,8]],
+ ['Góc pantry: kệ, cây nước, tủ lạnh mini',[1,1,1],[4,8,15]],
+ ['Rèm chống chói mặt tiền (m²)',[10,10,10],[0.35,0.6,1.2]],
+ ['Điện: ổ cắm, máng sàn, CB (trọn gói, 12–14 chỗ)',[1,1,1],[10,18,30]],
+ ['Mạng: router, switch 16–24 cổng, wifi, dây Cat6',[1,1,1],[5,10,20]],
+ ['Điều hòa bổ sung ≈ 18.000 BTU cho khu làm việc',[1,1,1],[11,16,24]],
+ ['Logo, cây xanh, trang trí',[1,1,1],[3,8,18]],
+ ['Thảm lót ghế, vận chuyển, vệ sinh',[1,1,1],[2,4,7]]
 ];
-const OI={pa1:0,pa2:1},TIER=['Tiết kiệm','Tiêu chuẩn','Cao cấp'];
+const OI={pa1:0,pa2:1,pa3:2},TIER=['Tiết kiệm','Tiêu chuẩn','Cao cấp'];
 const nf=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
 const total=(o,t)=>BUD.reduce((s,r)=>s+r[1][OI[o]]*r[2][t],0)*1.1;
 let bo='pa2',bt=1;
@@ -363,8 +380,8 @@ function budget(){
  $('#btab').innerHTML=BUD.filter(r=>r[1][i]).map(r=>`<tr><td>${r[0]}</td><td class="n">${nf(r[1][i])}</td><td class="n">${nf(r[2][bt])}</td><td class="n">${nf(Math.round(r[1][i]*r[2][bt]*10)/10)}</td></tr>`).join('')+`<tr><td>Dự phòng 10%</td><td></td><td></td><td class="n">${nf(Math.round(total(bo,bt)/11*10)/10)}</td></tr><tr><td><b>Tổng</b></td><td></td><td></td><td class="n"><b>${nf(Math.round(total(bo,bt)))}</b></td></tr>`;
  $('#btot').textContent='≈ '+nf(Math.round(total(bo,bt)));
  $('#bh').textContent=`Ngân sách ước tính: khoảng ${nf(Math.round(total(bo,bt)))} triệu đồng cho ${OPT[bo].name.split(' · ')[0]}, mức ${TIER[bt].toLowerCase()}`;
- const mx=Math.max(...['pa1','pa2'].map(o=>total(o,2)));
- $('#bbars').innerHTML=`<div class="lbl">So với các phương án khác, cùng mức ${TIER[bt].toLowerCase()}</div>`+['pa1','pa2'].map(o=>`<div class="bar${o===bo?' on':''}"><span>${o.toUpperCase()}</span><span class="tr"><i style="width:${(total(o,bt)/mx*100).toFixed(1)}%"></i></span><b>${nf(Math.round(total(o,bt)))} tr</b></div>`).join('');
+ const mx=Math.max(...['pa1','pa2','pa3'].map(o=>total(o,2)));
+ $('#bbars').innerHTML=`<div class="lbl">So với các phương án khác, cùng mức ${TIER[bt].toLowerCase()}</div>`+['pa1','pa2','pa3'].map(o=>`<div class="bar${o===bo?' on':''}"><span>${o.toUpperCase()}</span><span class="tr"><i style="width:${(total(o,bt)/mx*100).toFixed(1)}%"></i></span><b>${nf(Math.round(total(o,bt)))} tr</b></div>`).join('');
  for(const b of document.querySelectorAll('#sopt button'))b.setAttribute('aria-pressed',b.dataset.v===bo);
  for(const b of document.querySelectorAll('#stier button'))b.setAttribute('aria-pressed',b.dataset.v==bt);
 }
@@ -389,7 +406,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(OPT[h])setO
 /* tables */
 const M=[['Chiều rộng thông thủy','≈ 5,8 m','≈ 7¼ ô','±0,2 m'],['Mặt tiền → mép sảnh thang máy','≈ 6,0 m','7 ô + ≈ 0,4 m','±0,2 m'],['Khối thang máy, tính từ tường trái','≈ 2,3–2,4 m','≈ 3 ô','±0,15 m'],['Sảnh viền đá đen','≈ 1,05 m','1 ô + 2 viền ≈ 13 cm','±5 cm'],['Từ sảnh tới tường phải','2,4 m','đúng 3 ô','±5 cm'],['Cửa ban công 4 cánh','≈ 2,6 m','','±0,2 m'],['Cửa sổ hẹp, mỗi bên','≈ 0,6 m','','±0,1 m'],['Hốc bên phải sảnh','≈ 2,4 × 2,6 m','3 ô × ?','chưa chắc'],['Điều hòa 1 / 2, cách mặt tiền','≈ 1,0 m / 4,3 m','','±0,3 m'],['Chiều cao trần','chưa đo được','','cần đo']];
 $('#mtab').innerHTML=M.map(r=>`<tr><td>${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td></tr>`).join('');
-const CM=[['Chỗ làm việc','14 (12 + 2 dự phòng)','12 + phòng GĐ'],['Phòng kín','Không','Phòng GĐ ≈ 7,5 m² góc trái mặt tiền, có cửa sổ'],['Phỏng vấn','Ở góc họp mở trong hốc, không kín','Trong phòng GĐ'],['Tiếp khách','Góc họp mở trong hốc','Gộp vào phòng GĐ: sofa 2 chỗ, bàn trà'],['Lưu trữ, pantry','Tủ, máy in trước thang máy; pantry cuối dãy bàn phải','Tủ, máy in cuối dãy bàn phải; pantry trong hốc'],['Diện tích/người','≈ 2,9 m²','≈ 3,1 m² (tính cả GĐ)'],['Chỗ không có cửa sổ','Không','2 chỗ trong hốc'],['Vách kính','Không','≈ 20 m²'],['Điều hòa','Sẵn có + 1 máy ≈ 18.000 BTU','Như PA1; điều hòa 1 thuộc phòng GĐ'],['Chi phí, mức tiêu chuẩn',...['pa1','pa2'].map(o=>`≈ ${nf(Math.round(total(o,1)))} triệu`)]];
+const CM=[['Chỗ làm việc','14 (12 + 2 dự phòng)','12 + phòng GĐ','12 + phòng GĐ'],['Phòng kín','Không','Phòng GĐ ≈ 7,5 m² góc trái mặt tiền, có cửa sổ','Như PA2'],['Phỏng vấn, tiếp khách','Góc họp mở trong hốc, không kín','Trong phòng GĐ: sofa 2 chỗ, bàn trà','Như PA2'],['Hướng ngồi khu bên phải','Vuông góc mặt tiền','Vuông góc mặt tiền hoặc quay vào vách','Quay mặt ra cửa sổ, cần rèm'],['Lối tới phòng GĐ, ban công','Lối ngang trước ban công 1,1 m','Lối dọc ≈ 0,7 m khi đã ngồi','Lối dọc 0,9 m, luôn thông'],['Lối vào chỗ hẹp nhất','≈ 0,5 m','≈ 0,4 m (4 chỗ sau phòng GĐ)','≈ 0,25 m (bàn trong mỗi hàng)'],['Chỗ không có cửa sổ','Không','2 chỗ trong hốc','1 chỗ trong hốc'],['Lưu trữ, pantry','Tủ, máy in trước thang máy; pantry cuối dãy bàn phải','Tủ, máy in cuối dãy bàn phải; pantry trong hốc','Tủ, máy in, pantry trong hốc'],['Diện tích/người','≈ 2,9 m²','≈ 3,1 m² (tính cả GĐ)','≈ 3,1 m² (tính cả GĐ)'],['Vách kính','Không','≈ 20 m²','≈ 20 m²'],['Điều hòa','Sẵn có + 1 máy ≈ 18.000 BTU','Như PA1; điều hòa 1 thuộc phòng GĐ','Như PA2'],['Chi phí, mức tiêu chuẩn',...['pa1','pa2','pa3'].map(o=>`≈ ${nf(Math.round(total(o,1)))} triệu`)]];
 $('#ctab').innerHTML=CM.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===2?'hi':''}">${c}</td>`).join('')}</tr>`).join('');
 const TE=[['Điện','Cụm bàn không sát tường nên cần máng điện dẹt dán sàn hoặc cột điện từ trần. Mỗi chỗ ngồi: 2 ổ cắm và 1 cổng mạng, tức khoảng 26–30 ổ cắm cho 12–14 chỗ. Kiểm tra CB tổng của tầng trước khi lắp thêm điều hòa.'],['Mạng','Router và switch 16–24 cổng đặt trong tủ hồ sơ. Một bộ phát wifi gắn trần ở giữa vùng chính là phủ đủ khoảng 40 m²; bàn cố định nên đi dây Cat6.'],['Điều hòa','40 m² với 13–14 người và máy tính cần khoảng 30.000 BTU. Xem nhãn hai máy hiện có. Ở PA2, điều hòa 1 thuộc phòng GĐ, khu làm việc 12 người chỉ còn điều hòa 2: thêm một máy ≈ 18.000 BTU ở tường phải gần mặt tiền, dễ đi ống ra ngoài. PA1 cũng nên thêm máy này.'],['Ánh sáng và rèm','Trần thả 60 × 60 đã có đèn panel. Mặt tiền nhiều kính nên lắp rèm cuốn hoặc sáo nhôm để chống chói; bàn luôn đặt vuông góc với mặt tiền như các phương án trên.'],['Sàn và tiếng ồn','Gạch bóng 80 × 80 dễ vang và xước: thảm lót dưới ghế xoay, một tấm thảm trong phòng GĐ, tấm tiêu âm vải trên vách ngăn cụm bàn.'],['Hợp đồng thuê','Hỏi chủ nhà trước khi khoan tường, dán máng sàn hay dựng vách kính, và ghi rõ điều kiện hoàn trả hiện trạng khi trả mặt bằng.']];
 $('#tech').innerHTML=TE.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
