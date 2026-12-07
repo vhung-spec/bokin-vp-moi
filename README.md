@@ -3,7 +3,7 @@
 `index.html` là bản kế hoạch bố trí văn phòng (mở trực tiếp bằng trình duyệt):
 
 - Mặt bằng hiện trạng vẽ theo tỉ lệ trên lưới ô gạch 80 × 80 cm, dựng lại từ 4 ảnh hiện trạng.
-- Ba phương án bố trí: PA1 mở tối đa (10 chỗ), PA2 phòng Giám đốc kiêm họp (1 + 6 chỗ), PA3 phòng Giám đốc ≈ 8 m² ở góc trái mặt tiền, kiêm tiếp khách và phỏng vấn + 8 chỗ, hốc liền sảnh làm pantry/tủ hồ sơ/bàn nhỏ (đề xuất).
+- Hai phương án cho 12 nhân viên: PA1 mở hoàn toàn (14 chỗ, không phòng kín); PA2 12 chỗ + phòng Giám đốc ≈ 8 m² ở góc trái mặt tiền, kiêm tiếp khách và phỏng vấn (đề xuất). Mật độ khoảng 3 m²/người: chật nhưng xếp được.
 - So sánh, ngân sách ước tính theo 3 mức hoàn thiện, lưu ý kỹ thuật, lộ trình 5 tuần, danh sách câu hỏi cần chốt.
 
 Số đo chính (ước tính từ ảnh, sai số khoảng ±10–20 cm):
