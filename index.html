@@ -158,7 +158,7 @@ svg text{font-family:var(--f)}
  <div class="wrap tophead">
   <div>
    <h1>Văn phòng mới cho 12 người: mặt bằng đo từ ảnh và ba cách bố trí</h1>
-   <p class="lead">Sàn rộng khoảng 5,8&nbsp;m. Vùng làm việc chính từ mặt tiền tới sảnh thang máy sâu 6,0&nbsp;m, cộng một hốc khoảng 2,4 × 2,6 m cạnh sảnh: tổng cộng chừng 40&nbsp;m² dùng được. Với 12 nhân viên, mỗi người còn khoảng 3&nbsp;m²: chật nhưng xếp được. Đề xuất PA3: 12 chỗ ghép thành cụm, phòng Giám đốc khoảng 7,3&nbsp;m² ở góc trái mặt tiền có bàn làm việc riêng và bàn họp 3 người, cửa lùa để không mất diện tích cho cánh cửa; hốc cạnh sảnh làm góc bếp; sảnh thang máy để mở, không lắp cửa kính.</p>
+   <p class="lead">Sàn rộng khoảng 5,8&nbsp;m. Vùng làm việc chính từ mặt tiền tới sảnh thang máy sâu 6,0&nbsp;m, cộng một hốc khoảng 2,4 × 2,6 m cạnh sảnh: tổng cộng chừng 40&nbsp;m² dùng được. Với 12 nhân viên, mỗi người còn khoảng 3&nbsp;m²: chật nhưng xếp được. Đề xuất PA3: 12 chỗ ghép thành cụm, phòng Giám đốc khoảng 7,3&nbsp;m² ở góc trái mặt tiền có bàn làm việc riêng và bàn họp 3 người, cửa lùa để không mất diện tích cho cánh cửa; hốc cạnh sảnh làm góc bếp; sảnh thang máy để mở, không lắp cửa kính. Ban công đặt một bộ bàn trà 2 ghế ở đầu bên trái, chừa trống trước cửa ban công.</p>
   </div>
   <dl class="kpis">
    <div><dt>Chiều rộng</dt><dd>5,8 m</dd><span>≈ 7¼ ô gạch</span></div>
@@ -281,6 +281,7 @@ svg text{font-family:var(--f)}
   <ol class="q">
    <li>12 nhân viên đã gồm Giám đốc chưa? Sau 12 tháng có tăng thêm không? Mặt bằng này tối đa khoảng 14 chỗ.</li>
    <li>Phòng GĐ có cần cách âm hẳn, hay vách kính dán decal mờ là đủ?</li>
+   <li>Đầu trái ban công có dàn nóng điều hòa hay ống thoát nước không? Nếu có thì dời bộ bàn trà sang đầu phải (ngắn hơn, ≈ 1,3 m).</li>
    <li>Thuê một tầng hay nhiều tầng? Ảnh 1 và ảnh 3 nhìn ra cảnh khác nhau, có vẻ chụp ở hai tầng.</li>
    <li>Cửa WC mở ra cuối sảnh hay ra hốc (góc bếp)? Có bồn rửa ngoài WC không, có đấu được nước cho một chậu rửa nhỏ ở góc bếp không? Chiều cao trần là bao nhiêu?</li>
    <li>Cáp quang nhà mạng vào tầng ở đâu (hộp kỹ thuật cạnh thang bộ hay chỗ khác)? Đang dùng nhà mạng nào, có cần IP tĩnh, camera không?</li>
@@ -320,16 +321,17 @@ const wallRow=(x,cx,y0,n)=>{const a=[];for(let i=0;i<n;i++){const y=y0+1.2*i;a.p
 const midCl=(y0,n)=>{const a=[];for(let i=0;i<n;i++){const y=y0+1.2*i;a.push(D(2.3,y,0.6,1.2),D(2.9,y,0.6,1.2),C(1.95,y+0.6),C(3.85,y+0.6))}return a};
 const leftCl=(y0,n)=>{const a=[];for(let i=0;i<n;i++){const y=y0+1.2*i;a.push(D(0.8,y,0.6,1.2),D(1.4,y,0.6,1.2),C(0.38,y+0.6),C(2.42,y+0.6))}return a};
 const rightRow=(y0,n)=>{const a=[];for(let i=0;i<n;i++){const y=y0+1.2*i;a.push(D(5.2,y,0.6,1.2),C(4.85,y+0.6))}return a};
+const tea=[B('table',0.72,-0.87,0.5,0.5),C(0.45,-0.62),C(1.5,-0.62),Tx(2.12,-0.66,'Bàn trà',0,'sm')];
 const ITEMS={
  'hien-trang':[Tx(2.9,3.0,'Vùng chính'),Tx(2.9,3.4,'≈ 5,8 × 6,0 m · 35 m²'),Tx(3.07,0.35,'Cửa 4 cánh ≈ 2,6 m'),Tx(0.3,1.0,'Điều hòa 1',0,'st'),Tx(0.3,1.38,'ổ cắm',0,'st sm'),Tx(5.5,4.3,'Điều hòa 2',0,'en'),Tx(5.55,1.8,'ổ cắm',0,'en sm'),Tx(4.63,6.48,'Hốc ≈ 2,4 × 2,6 m'),{t:'dim',x1:3.46,x2:5.8,y:7.15,s:'3 ô = 2,4 m'},Tx(2.89,7.05,'Sảnh',-90),Tx(2.9,5.62,'Viền đá đen: chỗ chờ lắp kính, đề xuất bỏ',0,'sm'),{t:'cam',x:5.4,y:8.3,a:-119,s:'Ảnh 1, 3',lx:4.62,ly:8.38},{t:'cam',x:2.85,y:8.95,a:-86,s:'Ảnh 2',lx:2.89,ly:9.6}],
- pa1:[Z('work',0,0.25,1.3,4.9),Z('work',1.6,1.05,2.6,3.7),Z('work',4.5,0.25,1.3,4.9),Z('meet',3.46,6.32,2.34,2.28),
+ pa1:[...tea,Z('work',0,0.25,1.3,4.9),Z('work',1.6,1.05,2.6,3.7),Z('work',4.5,0.25,1.3,4.9),Z('meet',3.46,6.32,2.34,2.28),
  W(2.45,5.95,0.88,3.95),W(0.6,5.1,1.4,0.4),W(2.0,5.1,3.2,0.85),W(1.19,4.7,3.42,0.4),W(1.19,1.1,0.52,3.6),W(4.09,1.1,0.52,3.6),W(1.19,0,3.42,1.1),W(3.33,5.95,2.27,0.65),
  ...wallRow(0,0.95,0.3,4),...midCl(1.1,3),...rightRow(0.3,4),B('cab',5.2,5.15,0.6,0.85,'Pantry',-90),B('cab',0.1,5.5,1.4,0.4,'Tủ hồ sơ'),B('cab',1.55,5.5,0.42,0.4,'In'),{t:'acn',x:5.64,y:0.95,w:0.16,h:0.9},
  B('table',4.25,6.85,0.8,1.2),C(3.88,7.15),C(3.88,7.75),C(5.42,7.15),C(5.42,7.75),
  RT([[2.4,7.0],[2.89,7.0],[2.89,4.9]]),RT([[2.89,4.9],[1.45,4.9],[1.45,0.55]],1),RT([[2.89,4.9],[4.35,4.9],[4.35,0.55]],1),RT([[1.45,0.55],[4.35,0.55]]),RT([[3.07,0.55],[3.07,-0.35]],1),RT([[2.89,6.3],[5.0,6.3]],1),RT([[2.89,7.0],[2.89,9.45]],1),
  Tx(4.63,8.35,'Góc họp 4'),Tx(2.62,7.9,'Sảnh mở',-90,'sm'),
  WT(3.15,8.3,'0,9 m',-90),WT(1.45,2.9,'0,5 m',-90),WT(4.35,2.9,'0,5 m',-90),WT(3.6,5.45,'1,2 m'),WT(2.2,0.22,'1,1 m')],
- pa2:[Z('meet',0,0,1.5,0.9),Z('meet',0,0.9,2.7,2.2),Z('work',0,3.1,2.45,2.8),Z('work',2.75,0.95,1.2,2.5),Z('work',4.55,0.25,1.25,4.9),Z('sup',3.46,6.32,2.34,2.28),
+ pa2:[...tea,Z('meet',0,0,1.5,0.9),Z('meet',0,0.9,2.7,2.2),Z('work',0,3.1,2.45,2.8),Z('work',2.75,0.95,1.2,2.5),Z('work',4.55,0.25,1.25,4.9),Z('sup',3.46,6.32,2.34,2.28),
  W(2.45,5.95,0.88,3.95),W(3.33,5.95,1.87,2.05),W(2.45,3.4,2.16,2.55),W(4.61,4.75,0.59,1.2),W(0,4.24,2.45,0.4),W(3.89,0.9,0.72,2.5),W(1.5,0,3.11,0.9),W(1.42,0.9,1.28,0.4),W(0.05,1.3,2.65,0.45),
  G(1.5,0,1.5,0.9),G(1.5,0.9,1.94,0.9),G(2.7,0.9,2.7,3.1),G(2.7,3.1,0,3.1),{t:'sdoor',y:0.9,a:1.5,o:1.94,b:2.7},
  B('cab',0.05,0.05,0.6,0.35,'Tủ'),D(0.82,0.08,0.6,1.2),C(0.5,0.68),Tx(1.12,0.68,'GĐ'),
@@ -342,7 +344,7 @@ const ITEMS={
  RT([[2.4,7.0],[2.89,7.0],[2.89,4.44],[4.25,4.44],[4.25,0.6],[2.35,0.6],[2.35,1.2]],1),RT([[2.89,4.44],[0.35,4.44]],1),RT([[3.1,0.45],[3.1,-0.35]],1),RT([[2.89,6.65],[4.9,6.65],[4.9,7.6]],1),RT([[2.89,7.0],[2.89,9.45]],1),
  Tx(1.05,1.52,'Phòng GĐ',0,'sm'),Tx(2.62,7.9,'Sảnh mở',-90,'sm'),
  WT(3.15,8.3,'0,9 m',-90),WT(3.6,5.3,'2,1 m'),WT(4.25,2.2,'0,7 m',-90),WT(1.25,4.44,'0,4 m'),WT(3.75,0.2,'0,9 m')],
- pa3:[Z('meet',0,0,1.5,0.9),Z('meet',0,0.9,2.7,2.2),Z('work',0,3.1,2.45,2.8),Z('work',3.35,0.55,2.45,2.5),Z('work',3.35,3.42,2.45,2.45),Z('sup',3.46,6.32,2.34,2.28),
+ pa3:[...tea,Z('meet',0,0,1.5,0.9),Z('meet',0,0.9,2.7,2.2),Z('work',0,3.1,2.45,2.8),Z('work',3.35,0.55,2.45,2.5),Z('work',3.35,3.42,2.45,2.45),Z('sup',3.46,6.32,2.34,2.28),
  W(2.45,5.95,0.88,3.95),W(3.33,5.84,1.87,2.16),W(2.45,3.1,0.95,2.85),W(2.7,0.9,0.7,2.2),W(0,4.24,2.45,0.4),W(1.5,0,2.26,0.9),W(3.76,0,2.04,0.61),W(3.4,2.99,2.4,0.47),W(1.42,0.9,1.28,0.4),W(0.05,1.3,2.65,0.45),
  G(1.5,0,1.5,0.9),G(1.5,0.9,1.94,0.9),G(2.7,0.9,2.7,3.1),G(2.7,3.1,0,3.1),{t:'sdoor',y:0.9,a:1.5,o:1.94,b:2.7},
  B('cab',0.05,0.05,0.6,0.35,'Tủ'),D(0.82,0.08,0.6,1.2),C(0.5,0.68),Tx(1.12,0.68,'GĐ'),
@@ -398,7 +400,7 @@ function draw(){
  const Ln=(x1,y1,x2,y2,c)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" class="${c}"/>`;
  const T=(x,y,s,r=0,c='')=>`<text x="${X(x)}" y="${Y(y)}" class="lb ${c}"${r?` transform="rotate(${r} ${X(x)} ${Y(y)})"`:''}>${s}</text>`;
  let o=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern><marker id="arw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arwh"/></marker></defs>`;
- o+=R(0.1,-1.12,5.6,0.92,'balc')+Ln(0.1,-1.12,5.7,-1.12,'rail')+T(2.9,-0.66,'Ban công');
+ o+=R(0.1,-1.12,5.6,0.92,'balc')+Ln(0.1,-1.12,5.7,-1.12,'rail')+T(ITEMS[cur].some(i=>i.t==='table'&&i.y<0)?4.3:2.9,-0.66,'Ban công');
  o+=R(0,0,5.8,9.9,'floor');
  for(let x=5.0;x>0;x-=0.8)o+=Ln(x,0,x,9.9,'tile');
  for(let y=0.8;y<9.9;y+=0.8)o+=Ln(0,y,5.8,y,'tile');
@@ -461,6 +463,7 @@ const BUD=[
  ['Vách ngăn bàn, máng đi dây',[14,10,12],[0.4,0.8,1.5]],
  ['Bàn làm việc GĐ 1,2 × 0,6 m kèm hộc, ghế GĐ, tủ thấp',[0,1,1],[5.5,12,25]],
  ['Bàn họp',[1,1,1],[2.5,5,10]],
+ ['Bộ bàn trà ban công: bàn thấp, 2 ghế ngoài trời',[1,1,1],[1.5,3.5,8]],
  ['Ghế họp',[4,3,3],[0.7,1.4,3]],
  ['TV 50 inch, chân đứng có bánh xe, dây HDMI',[0,1,1],[6.5,10,17]],
  ['Vách kính cường lực 10 mm (m²)',[0,20,20],[1.1,1.5,2.2]],
@@ -671,17 +674,18 @@ function build(o){
  for(const g of [furn,furnHi,archF])g.clear();
  pick.length=0;pick.push(fl,balc,...arch.children.filter(c=>c.userData.k),...hiG.children.filter(c=>c.userData.k));
  const it=VP.ITEMS[o],desks=it.filter(i=>i.t==='desk'),tables=it.filter(i=>i.t==='table'),glass=it.filter(i=>i.t==='glass');
- const gdRoom=r=>glass.length&&r.x+r.w<=2.7&&r.y+r.h<=3.1;
+ const gdRoom=r=>glass.length&&r.x+r.w<=2.7&&r.y>=0&&r.y+r.h<=3.1;
  seats=[];
  for(const c of it.filter(i=>i.t==='chair')){
   let best=null,bd=9;for(const r of [...desks,...tables]){const d=rd(c.x,c.y,r);if(d<bd){bd=d;best=r}}
-  const f=axis(c.x,c.y,best),kind=gdRoom(best)?(best.t==='desk'?'gd':f[0]>0?'head':'guest'):best.t==='table'?'meet':'staff';
+  const f=axis(c.x,c.y,best),kind=gdRoom(best)?(best.t==='desk'?'gd':f[0]>0?'head':'guest'):best.t==='table'?(best.y<0?'tea':'meet'):'staff';
   seats.push({x:c.x,z:c.y,f,kind,r:best});
  }
  const staff=seats.filter(s=>s.kind==='staff').sort((a,b)=>Math.round(a.z*5)-Math.round(b.z*5)||a.x-b.x);staff.forEach((s,i)=>s.n=i+1);
  for(const s of seats){
   const g=grp(furn,{k:'chair',s}),cm=s.kind==='staff'?m.seat:s.kind==='gd'?m.boss:m.guest;
-  bx(g,cm,-0.24,0.42,-0.22,0.48,0.08,0.46);bx(g,cm,-0.23,0.55,-0.31,0.46,s.kind==='gd'?0.62:0.48,0.07);cy(g,m.dark,0,0.06,0,0.025,0.36);cy(g,m.dark,0,0.02,0,0.3,0.035);
+  if(s.kind==='tea'){bx(g,m.oak,-0.22,0.38,-0.2,0.44,0.05,0.42);bx(g,m.oak,-0.22,0.43,-0.25,0.44,0.42,0.05);for(const a of [-0.22,0.19])bx(g,m.oak,a,0.43,-0.2,0.03,0.22,0.42);for(const a of [-0.2,0.16])for(const b of [-0.18,0.16])bx(g,m.oak,a,0,b,0.04,0.38,0.04)}
+  else{bx(g,cm,-0.24,0.42,-0.22,0.48,0.08,0.46);bx(g,cm,-0.23,0.55,-0.31,0.46,s.kind==='gd'?0.62:0.48,0.07);cy(g,m.dark,0,0.06,0,0.025,0.36);cy(g,m.dark,0,0.02,0,0.3,0.035)}
   g.position.set(s.x,0,s.z);g.rotation.y=Math.atan2(s.f[0],s.f[1]);s.g=g;pick.push(g);
  }
  for(const d of desks){
@@ -698,7 +702,7 @@ function build(o){
   P(m.dark,c-0.21,c+0.21,nr+sg*0.1,nr+sg*0.25,0.753,0.018);
  }
  for(const t of tables){
-  const small=t.w*t.h<0.4,h=small?0.42:0.73,boss=gdRoom(t),g=grp(furn,{k:'info',name:boss?'Bàn họp 3 người 1,55 × 0,75 m kê sát vách kính; hộp ổ cắm, cổng HDMI âm mặt bàn':small?'Bàn trà':'Bàn họp 0,8 × 1,2 m'});pick.push(g);
+  const small=t.w*t.h<0.4,h=small?0.42:0.73,boss=gdRoom(t),g=grp(furn,{k:'info',name:boss?'Bàn họp 3 người 1,55 × 0,75 m kê sát vách kính; hộp ổ cắm, cổng HDMI âm mặt bàn':small?(t.y<0?'Bộ bàn trà ban công: bàn thấp 0,5 × 0,5 m, 2 ghế gỗ ngoài trời':'Bàn trà'):'Bàn họp 0,8 × 1,2 m'});pick.push(g);
   bx(g,small||boss?m.oak:m.white,t.x,h,t.y,t.w,0.03,t.h);
   if(boss)bx(g,m.steel,t.x+t.w/2-0.12,h+0.03,t.y+t.h/2-0.05,0.24,0.012,0.1);for(const [a,b] of [[0,0],[1,0],[0,1],[1,1]])bx(g,m.frame,t.x+a*(t.w-0.05),0,t.y+b*(t.h-0.05),0.05,h,0.05);
  }
@@ -775,9 +779,9 @@ function sit(s){
  setTimeout(()=>{if(seated===s&&s.g){s.g.visible=false;dirty()}},RM?0:380);
  const N=seats.filter(q=>q.n).length;
  info.innerHTML='';const b=document.createElement('b');
- b.textContent=s.n?`Chỗ ${s.n}/${N}`:s.kind==='gd'?'Ghế Giám đốc':s.kind==='head'?'Đầu bàn họp':s.kind==='guest'?(s.bench?'Ghế băng phòng GĐ':'Ghế họp phòng GĐ'):'Ghế góc họp';
+ b.textContent=s.n?`Chỗ ${s.n}/${N}`:s.kind==='gd'?'Ghế Giám đốc':s.kind==='head'?'Đầu bàn họp':s.kind==='guest'?(s.bench?'Ghế băng phòng GĐ':'Ghế họp phòng GĐ'):s.kind==='tea'?'Ghế bàn trà ban công':'Ghế góc họp';
  const p=document.createElement('span');
- p.textContent=s.kind==='staff'?` · ${cardinal(s)} Trước mặt: ${ahead(s)}. Cách mặt tiền ≈ ${nf(s.z)} m.`:s.kind==='gd'?' · Bàn làm việc trong hốc cửa sổ: tựa lưng tường đặc, cửa sổ bên trái, trước mặt là màn hình; cửa phòng và bàn họp phía tay phải.':s.kind==='head'?' · Chỗ GĐ ngồi khi họp, nhìn thẳng vào TV ở đầu bàn bên kia; bàn làm việc GĐ phía tay trái.':s.kind==='guest'?` · GĐ ngồi đầu bàn phía tay ${s.f[1]>0?'phải':'trái'}, TV ở đầu bàn phía tay ${s.f[1]>0?'trái':'phải'}. Kéo để nhìn quanh.`:' · Kéo để nhìn quanh.';
+ p.textContent=s.kind==='staff'?` · ${cardinal(s)} Trước mặt: ${ahead(s)}. Cách mặt tiền ≈ ${nf(s.z)} m.`:s.kind==='gd'?' · Bàn làm việc trong hốc cửa sổ: tựa lưng tường đặc, cửa sổ bên trái, trước mặt là màn hình; cửa phòng và bàn họp phía tay phải.':s.kind==='head'?' · Chỗ GĐ ngồi khi họp, nhìn thẳng vào TV ở đầu bàn bên kia; bàn làm việc GĐ phía tay trái.':s.kind==='guest'?` · GĐ ngồi đầu bàn phía tay ${s.f[1]>0?'phải':'trái'}, TV ở đầu bàn phía tay ${s.f[1]>0?'trái':'phải'}. Kéo để nhìn quanh.`:s.kind==='tea'?` · Ngồi ngoài trời, lan can và đường phố phía tay ${s.f[0]>0?'trái':'phải'}. Kéo để nhìn quanh.`:' · Kéo để nhìn quanh.';
  info.append(b,p);
 }
 function stand(x,z,yw){unseat();const y=yw??Math.atan2(look().x-cam.position.x,look().z-cam.position.z);eye(V(x,1.6,z),V(x+Math.sin(y)*2,1.35,z+Math.cos(y)*2),66);hint()}
