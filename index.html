@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch văn phòng mới</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a planning sheet for the team and the fit-out contractor
+   IDEA an architect's drawing sheet: the floor measured from photos, drawn on its own 80 cm tile grid
+   PICTURE the scaled floor plan, switching between current state and three furniture layouts
+   COLOUR white paper and ink; prussian blue for the drawing and work zones; carmine for meeting, guests and the pick
+   TYPE Be Vietnam Pro (made for Vietnamese diacritics), weight contrast instead of extra sizes
+   LAYOUT blue title band with key figures; plan left and option sheet right; phone: title, plan, tabs, details */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--paper:light-dark(#ffffff,#141920);--ink:light-dark(#10131a,#e6ebf2);--mute:light-dark(#556070,#9aa5b4);--line:light-dark(#dde2ea,#2a323d);--blue:light-dark(#0b4f8a,#7ab5f2);--red:light-dark(#c1121f,#ff737b);--band:light-dark(#0b4f8a,#0b2744);--granite:light-dark(#1d2127,#56606d);--soft:light-dark(#f2f5f9,#161c24);--f:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+h2{font-size:clamp(24px,2.8vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:17px;font-weight:700;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.top{background:var(--band);color:#fff;padding-bottom:clamp(24px,3vw,40px)}
+.tophead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lead{font-size:17px;margin-top:14px;color:#e3edf8}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:1px solid #ffffff40}
+.kpis div{padding:12px 0 10px;border-bottom:1px solid #ffffff40}
+.kpis div:nth-child(odd){padding-right:16px;border-right:1px solid #ffffff40}
+.kpis div:nth-child(even){padding-left:16px}
+.kpis dt{font-size:13px;color:#c9dcf0}
+.kpis dd{margin:0;font-size:clamp(26px,3vw,34px);font-weight:700;white-space:nowrap;line-height:1.15}
+.kpis span{font-size:13px;color:#c9dcf0}
+.navb{padding-block:10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.navb .wrap{display:flex;gap:6px 18px;flex-wrap:wrap}
+.navb a{text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;padding:6px 0}
+.navb a:hover{color:var(--blue)}
+.planner{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:start}
+.planfig{margin:0;position:sticky;top:60px}
+#planbox{width:100%;display:flex;justify-content:center}
+#plan{display:block;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px;border:1.2px solid var(--ink);background:var(--bg)}
+.legend .lc{border-radius:50%;background:var(--blue);border:0;width:11px;height:11px}
+.legend .lt{background:color-mix(in srgb,var(--red) 20%,var(--bg));border-color:var(--red)}
+.legend .lg{border:0;height:4px;background:var(--blue);vertical-align:3px}
+.legend .lk{background:color-mix(in srgb,var(--ink) 14%,var(--bg))}
+.legend .la{background:var(--blue);border:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.tabs button{font:600 15px/1.2 var(--f);color:var(--ink);background:var(--bg);border:0;border-left:1.5px solid var(--ink);min-height:48px;padding:6px 8px;cursor:pointer}
+.tabs button:first-child{border-left:0}
+.tabs button:hover{background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible,.seg button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+#detail{padding-top:18px}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pick{font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:3px 10px;border-radius:99px}
+.seat{display:flex;align-items:baseline;gap:10px;margin:10px 0 2px}
+.seat b{font-size:clamp(44px,6vw,64px);line-height:1;font-weight:700;color:var(--blue)}
+.seat span{font-size:17px;font-weight:600}
+.sub{color:var(--mute)}
+#detail ul{margin:0;padding-left:20px}
+#detail li{margin:4px 0}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.pc .no h3{color:var(--red)}
+.pc .ok h3{color:var(--blue)}
+.fit{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.scroll{overflow-x:auto}
+.cmp td:first-child{font-weight:600}
+.cmp .hi{background:color-mix(in srgb,var(--red) 7%,transparent)}
+.bud>div:first-child{position:sticky;top:64px}.bud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;width:100%;margin-bottom:12px}
+.seg button{font:600 15px var(--f);min-height:44px;border:0;border-left:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;padding:4px 6px}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lbl{font-size:13px;color:var(--mute);margin:4px 0 6px}
+.total{font-size:clamp(40px,5.5vw,60px);font-weight:700;line-height:1;color:var(--blue);margin:16px 0 4px;white-space:nowrap}
+.bars{margin-top:18px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
+.bar .tr{height:14px;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:3px}
+.bar .tr i{display:block;height:100%;background:var(--blue);border-radius:3px}
+.bar.on .tr i{background:var(--red)}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 40px}
+.tech h3{margin-top:14px}
+.tech p{font-size:15px}
+.gantt{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:0;font-size:15px}
+.gantt>div{padding:9px 0;border-bottom:1px solid var(--line)}
+.gantt .wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:13px;color:var(--mute)}
+.gantt .tk{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--line) calc(20% - 1px) 20%)}
+.gantt .tk i{position:absolute;top:50%;height:14px;margin-top:-7px;background:var(--blue);border-radius:3px}
+.gantt .tk i.last{background:var(--red)}
+.gantt .t{padding-right:14px}
+ol.q{padding-left:22px;margin:0}
+ol.q li{margin:10px 0;max-width:72ch}
+footer{font-size:14px;color:var(--mute)}
+.x{}@media(max-width:900px){.bud>div:first-child{position:static}.tophead,.planner,.two,.bud{grid-template-columns:minmax(0,1fr)}.planfig{position:static}.tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pc,.tech{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button:nth-child(3){border-left:0}.tabs button:nth-child(n+3){border-top:1.5px solid var(--ink)}.gantt{grid-template-columns:minmax(0,1fr)}.gantt>div.t{border-bottom:0;padding-bottom:0}.gantt .t.hd{display:none}.stack td:first-child{font-weight:700;justify-content:flex-start;text-align:left}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.stack td:empty{display:none}}
+svg text{font-family:var(--f)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap tophead">
+  <div>
+   <h1>Văn phòng mới: mặt bằng đo từ ảnh và ba cách bố trí</h1>
+   <p class="lead">Sàn rộng khoảng 5,8&nbsp;m. Vùng làm việc chính từ mặt tiền tới sảnh thang máy sâu 6,0&nbsp;m, cộng một hốc khoảng 2,4 × 2,6 m cạnh sảnh: tổng cộng chừng 40&nbsp;m² dùng được, đủ cho 7–10 người. Đề xuất đi theo PA3 (8 chỗ, phòng họp kính, góc tiếp khách), rồi chốt lại khi biết số người và có cần phòng Giám đốc hay không.</p>
+  </div>
+  <dl class="kpis">
+   <div><dt>Chiều rộng</dt><dd>5,8 m</dd><span>≈ 7¼ ô gạch</span></div>
+   <div><dt>Sâu vùng chính</dt><dd>6,0 m</dd><span>≈ 7½ ô gạch</span></div>
+   <div><dt>Dùng được</dt><dd>≈ 40 m²</dd><span>35 m² + hốc 5,6 m²</span></div>
+   <div><dt>Sức chứa</dt><dd>7–10 người</dd><span>tùy phương án</span></div>
+  </dl>
+ </div>
+</header>
+<nav class="band navb" aria-label="Mục lục"><div class="wrap scroll">
+ <a href="#mat-bang">Mặt bằng</a><a href="#kich-thuoc">Kích thước</a><a href="#so-sanh">So sánh</a><a href="#ngan-sach">Ngân sách</a><a href="#ky-thuat">Kỹ thuật</a><a href="#lo-trinh">Lộ trình</a><a href="#can-chot">Cần chốt</a>
+</div></nav>
+<main>
+<section id="mat-bang" class="band">
+ <div class="wrap planner">
+  <figure class="planfig">
+   <div id="planbox"><svg id="plan" role="img" aria-label="Mặt bằng tầng văn phòng vẽ theo tỉ lệ trên lưới ô gạch 80 cm, mặt tiền và ban công ở phía trên, thang máy ở góc trái phía sau"></svg></div>
+   <div class="legend"><span><i></i>Bàn làm việc</span><span><i class="lc"></i>Ghế</span><span><i class="lt"></i>Bàn họp, sofa</span><span><i class="lg"></i>Vách kính</span><span><i class="lk"></i>Tủ, pantry</span><span><i class="la"></i>Điều hòa</span></div>
+   <figcaption>Mặt tiền ở phía trên. Lưới mờ là ô gạch 80 × 80 cm. Số đo ước tính từ ảnh, sai số khoảng ±10–20 cm.</figcaption>
+  </figure>
+  <div class="sheet">
+   <div class="tabs" role="tablist" aria-label="Phương án">
+    <button role="tab" id="t-hien-trang" data-o="hien-trang">Hiện trạng</button>
+    <button role="tab" id="t-pa1" data-o="pa1">PA1 · Mở</button>
+    <button role="tab" id="t-pa2" data-o="pa2">PA2 · Phòng GĐ</button>
+    <button role="tab" id="t-pa3" data-o="pa3">PA3 · Cân bằng</button>
+   </div>
+   <div id="detail" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<section id="kich-thuoc" class="band alt">
+ <div class="wrap two">
+  <div>
+   <h2>Kích thước đọc từ ảnh: rộng 5,8 m, vùng chính sâu 6,0 m</h2>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Hạng mục</th><th>Ước tính</th><th>Theo ô gạch</th><th>Sai số</th></tr></thead>
+    <tbody id="mtab"></tbody>
+   </table></div>
+  </div>
+  <div>
+   <h3>Cách đo</h3>
+   <p>Mỗi ảnh được dựng lại phối cảnh từ các đường ron gạch và khung cửa, rồi lấy cạnh ô gạch 80 cm làm thước. Kiểm tra chéo: ô gạch đo ra vuông 80 × 80 cm theo cả hai chiều ở mọi ảnh, và ba ảnh cho cùng con số trong khoảng 10–20 cm.</p>
+   <p>Ảnh 1 và 3 chụp từ hốc phía sau bên phải, ảnh 2 chụp giữa sảnh thang máy (xem dấu máy ảnh ở tab Hiện trạng). Phần phía sau thang máy không có trong ảnh.</p>
+   <h3>10 phút với thước cuốn trước khi đặt đồ</h3>
+   <p>Đo lại năm số: chiều rộng sát mặt tiền; từ mặt tiền tới mép viền đá đen của sảnh; kích thước hốc bên phải sảnh; chiều cao trần; vị trí ổ cắm và ổ mạng. Có số đo thật, bản vẽ này sẽ được chỉnh lại cho khớp.</p>
+  </div>
+ </div>
+</section>
+
+<section id="so-sanh" class="band">
+ <div class="wrap">
+  <h2>So sánh nhanh: PA1 nhiều chỗ nhất, PA3 đủ công năng nhất</h2>
+  <div class="scroll"><table class="cmp stack">
+   <thead><tr><th></th><th>PA1 · Mở tối đa</th><th>PA2 · Phòng GĐ kiêm họp</th><th>PA3 · Cân bằng (đề xuất)</th></tr></thead>
+   <tbody id="ctab"></tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="ngan-sach" class="band alt">
+ <div class="wrap">
+  <h2 id="bh">Ngân sách ước tính</h2>
+  <div class="bud">
+   <div>
+    <div class="lbl">Phương án</div>
+    <div class="seg" id="sopt"><button data-v="pa1">PA1</button><button data-v="pa2">PA2</button><button data-v="pa3">PA3</button></div>
+    <div class="lbl">Mức hoàn thiện</div>
+    <div class="seg" id="stier"><button data-v="0">Tiết kiệm</button><button data-v="1">Tiêu chuẩn</button><button data-v="2">Cao cấp</button></div>
+    <div class="total" id="btot"></div>
+    <div class="lbl">triệu đồng, đã gồm 10% dự phòng</div>
+    <div class="bars" id="bbars"></div>
+   </div>
+   <div class="scroll"><table>
+    <thead><tr><th>Hạng mục</th><th class="n">SL</th><th class="n">Đơn giá</th><th class="n">Thành tiền</th></tr></thead>
+    <tbody id="btab"></tbody>
+   </table></div>
+  </div>
+  <p class="note">Đơn giá là mức tham khảo thị trường, tính bằng triệu đồng, chưa gồm máy tính, phần mềm và tiền cọc thuê. Dùng để khoanh ngân sách; trước khi quyết cần lấy 2–3 báo giá thật.</p>
+ </div>
+</section>
+
+<section id="ky-thuat" class="band">
+ <div class="wrap">
+  <h2>Kỹ thuật: điện cho cụm bàn giữa và điều hòa là hai việc cần xử lý sớm</h2>
+  <div class="tech" id="tech"></div>
+ </div>
+</section>
+
+<section id="lo-trinh" class="band alt">
+ <div class="wrap">
+  <h2>Lộ trình: khoảng 5 tuần từ chốt phương án đến ngày chuyển vào</h2>
+  <div class="gantt" id="gantt"></div>
+ </div>
+</section>
+
+<section id="can-chot" class="band">
+ <div class="wrap">
+  <h2>Cần anh/chị chốt để vẽ bản chi tiết</h2>
+  <ol class="q">
+   <li>Bao nhiêu người ngồi cố định khi chuyển vào, và dự kiến sau 12 tháng?</li>
+   <li>Giám đốc có cần phòng riêng không? Khách đến văn phòng khoảng bao nhiêu lần mỗi tuần?</li>
+   <li>Thuê một tầng hay nhiều tầng? Ảnh 1 và ảnh 3 nhìn ra cảnh khác nhau, có vẻ chụp ở hai tầng.</li>
+   <li>Phía sau thang máy có gì (thang bộ, WC, bồn rửa)? Chiều cao trần là bao nhiêu?</li>
+   <li>Ngân sách dự kiến và màu nhận diện, logo của công ty?</li>
+  </ol>
+ </div>
+</section>
+</main>
+<footer class="band"><div class="wrap">Bản kế hoạch sơ bộ, lập ngày 07/12/2026 từ 4 ảnh hiện trạng. Kích thước ước tính từ ảnh; đơn giá là mức tham khảo.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const OPT={
+ 'hien-trang':{name:'Hiện trạng đo từ ảnh',big:'≈ 40',unit:'m² dùng được',sub:'35 m² vùng chính + khoảng 5,6 m² hốc cạnh sảnh',
+  list:['Mặt tiền: cửa 4 cánh ra ban công ở giữa (≈ 2,6 m), hai cửa sổ hẹp (≈ 0,6 m) hai bên. Toàn bộ ánh sáng tự nhiên đến từ phía này.','Thang máy sát tường trái, cửa quay sang phải. Sảnh viền đá đen rộng ≈ 1,05 m chạy thẳng ra mặt tiền: đây là trục lối đi chính.','Từ sảnh tới tường phải còn đúng 3 ô gạch (2,4 m): một hốc không cửa sổ, đứng ở đây chụp ảnh 1 và 3.','Hai điều hòa treo tường: tường trái cách mặt tiền ≈ 1 m, tường phải ≈ 4,3 m. Ổ cắm thấy được: tường phải ≈ 1,8 m và 4,3 m, tường trái ≈ 1,3 m.','Phía sau thang máy (thang bộ, WC…) không có trong ảnh, cần đo bổ sung.']},
+ pa1:{name:'PA1 · Mở tối đa',big:'10',unit:'chỗ làm việc',sub:'≈ 4,0 m²/người · góc họp mở 4 người',
+  list:['6 chỗ ở cụm bàn đôi đặt dọc, cách tường trái 0,8 m; 4 chỗ ở hàng bàn sát tường phải.','Lối đi chính rộng ≈ 1,7 m nối sảnh thang máy với cửa ban công.','Hốc sau: bàn họp mở 4 người. Tủ hồ sơ và máy in áp mặt trước khối thang máy.'],
+  ok:['Nhiều chỗ nhất, rẻ nhất vì không cần vách kính.','Mọi bàn đặt vuông góc mặt tiền: sáng từ bên hông, không chói màn hình.'],
+  no:['Không có phòng kín để họp riêng, gọi điện hay tiếp khách.','Mật độ cao (≈ 4 m²/người), cần thảm và tấm tiêu âm.','Hàng bàn bên phải ngồi quay mặt vào tường.'],
+  fit:'đội đông người làm việc tại chỗ, ít khách đến.'},
+ pa2:{name:'PA2 · Phòng GĐ kiêm họp',big:'1 + 6',unit:'chỗ',sub:'≈ 5,8 m²/người · phòng kính 17 m² ở mặt tiền',
+  list:['Vách kính ngang phòng, cách mặt tiền 3,0 m: phòng Giám đốc kèm bàn họp 6 người, có ban công và điều hòa 1.','Khu làm việc 6 chỗ phía sau vách, dùng điều hòa 2.','Hốc sau: pantry, tủ hồ sơ, máy in.'],
+  ok:['Có không gian riêng, tiếp đối tác ngay mặt tiền đẹp nhất.','Mỗi khu đã có sẵn một điều hòa.'],
+  no:['Ít chỗ cho nhân viên nhất.','Nhân viên ngồi sau vách kính, xa cửa sổ.','Vách kính ≈ 16 m² là khoản tốn nhất.'],
+  fit:'công ty nhỏ, Giám đốc thường gặp khách và đối tác.'},
+ pa3:{name:'PA3 · Cân bằng',pick:1,big:'8',unit:'chỗ làm việc',sub:'≈ 5,0 m²/người · phòng họp kính 4–5 người · góc tiếp khách',
+  list:['Góc tiếp khách với sofa cạnh ban công, dưới điều hòa 1.','4 chỗ ở cụm bàn đôi và 4 chỗ ở hàng bàn sát tường phải.','Phòng họp kính trong hốc sau, cửa lùa ra sảnh. Bước ra thang máy là thấy ngay: chỗ tốt nhất để đặt logo.'],
+  ok:['Đủ chỗ làm, chỗ họp kín và chỗ tiếp khách.','Hốc không cửa sổ dùng cho việc ngắn (họp); phần sáng nhất dành cho người.'],
+  no:['Phòng họp cần thêm một điều hòa 9.000 BTU.','Không có phòng riêng cho Giám đốc.'],
+  fit:'đội 6–8 người, có khách đến định kỳ.'}
+};
+/* plan geometry, metres: x from left wall (lift side) to right wall, y from facade going back */
+const X0=-0.8,X1=6.45,Y0=-1.3,Y1=10.4;
+const D=(x,y,w,h)=>({t:'desk',x,y,w,h}),C=(x,y)=>({t:'chair',x,y}),B=(t,x,y,w,h,s,r)=>({t,x,y,w,h,s,r}),Z=(z,x,y,w,h)=>({t:'zone',z,x,y,w,h}),Tx=(x,y,s,r,c)=>({t:'text',x,y,s,r,c}),G=(x1,y1,x2,y2)=>({t:'glass',x1,y1,x2,y2});
+const leftCl=(y0,n)=>{const a=[];for(let i=0;i<n;i++){const y=y0+1.2*i;a.push(D(0.8,y,0.6,1.2),D(1.4,y,0.6,1.2),C(0.38,y+0.6),C(2.42,y+0.6))}return a};
+const rightRow=(y0,n)=>{const a=[];for(let i=0;i<n;i++){const y=y0+1.2*i;a.push(D(5.2,y,0.6,1.2),C(4.78,y+0.6))}return a};
+const ITEMS={
+ 'hien-trang':[Tx(2.9,3.0,'Vùng chính'),Tx(2.9,3.4,'≈ 5,8 × 6,0 m · 35 m²'),Tx(3.07,0.35,'Cửa 4 cánh ≈ 2,6 m'),Tx(0.3,1.0,'Điều hòa 1',0,'st'),Tx(0.3,1.38,'ổ cắm',0,'st sm'),Tx(5.5,4.3,'Điều hòa 2',0,'en'),Tx(5.55,1.8,'ổ cắm',0,'en sm'),Tx(4.63,6.48,'Hốc ≈ 2,4 × 2,6 m'),{t:'dim',x1:3.46,x2:5.8,y:7.15,s:'3 ô = 2,4 m'},Tx(2.89,7.05,'Sảnh',-90),{t:'cam',x:5.4,y:8.3,a:-119,s:'Ảnh 1, 3',lx:4.62,ly:8.38},{t:'cam',x:2.85,y:8.95,a:-86,s:'Ảnh 2',lx:2.89,ly:9.6}],
+ pa1:[Z('work',0.05,0.95,2.75,4.25),Z('work',4.45,0.8,1.35,5.0),Z('meet',3.46,6.32,2.34,2.28),...leftCl(1.1,3),...rightRow(0.9,4),B('cab',0.1,5.5,1.4,0.4,'Tủ hồ sơ'),B('cab',1.55,5.5,0.42,0.4,'In'),B('table',4.25,6.85,0.8,1.2),C(3.88,7.15),C(3.88,7.75),C(5.42,7.15),C(5.42,7.75),Tx(3.55,3.25,'Khu làm việc mở · 10 chỗ',-90),Tx(4.63,6.55,'Góc họp 4')],
+ pa2:[Z('meet',0,0,5.8,3.0),Z('work',0.05,3.15,2.75,2.6),Z('work',4.45,3.1,1.35,2.6),Z('sup',3.46,6.32,2.34,2.28),G(0,3.0,2.55,3.0),G(3.45,3.0,5.8,3.0),{t:'door',hx:3.45,hy:3.0,ex:2.55,ey:3.0,ox:3.45,oy:2.1},B('table',0.5,1.1,1.8,0.9),C(0.8,0.66),C(1.4,0.66),C(2.0,0.66),C(0.8,2.44),C(1.4,2.44),C(2.0,2.44),D(4.1,0.9,0.75,1.6),Tx(4.475,1.7,'GĐ'),C(5.3,1.7),C(3.72,1.35),C(3.72,2.05),...leftCl(3.35,2),...rightRow(3.3,2),B('cab',5.2,6.45,0.6,1.6,'Pantry',-90),B('cab',3.55,8.12,2.2,0.4,'Tủ hồ sơ, máy in'),Tx(2.9,0.25,'Phòng GĐ + họp · 17 m²'),Tx(3.6,4.5,'Khu làm việc · 6 chỗ',-90)],
+ pa3:[Z('meet',0,0,2.45,2.55),Z('work',0.05,2.85,2.75,2.75),Z('work',4.45,0.8,1.35,5.0),Z('meet',3.46,6.0,2.14,2.6),G(3.46,6.0,5.6,6.0),G(3.46,6.0,3.46,7.75),{t:'slide',x:3.46,y1:7.75,y2:8.55},B('sofa',0.1,0.55,0.8,1.8),B('table',1.15,1.05,0.55,0.8),B('sofa',1.8,1.15,0.6,0.6),...leftCl(2.85,2),...rightRow(0.9,4),B('cab',0.1,5.5,0.65,0.4,'Tủ'),B('table',4.25,6.75,0.8,1.3),C(3.85,7.1),C(3.85,7.75),C(5.42,7.1),C(5.42,7.75),Tx(1.2,0.28,'Tiếp khách'),Tx(3.55,3.3,'Khu làm việc · 8 chỗ',-90),Tx(4.53,6.4,'Phòng họp kính')]
+};
+const box=$('#planbox'),svg=$('#plan');
+let cur='pa3';
+function draw(){
+ const bw=box.clientWidth||360,maxH=Math.max(520,innerHeight-90);
+ const k=Math.min(bw/(X1-X0),innerWidth>900?maxH/(Y1-Y0):1e9);
+ const W=(X1-X0)*k,H=(Y1-Y0)*k;
+ svg.setAttribute('viewBox',`0 0 ${W.toFixed(0)} ${H.toFixed(0)}`);svg.style.width=W+'px';svg.style.height=H+'px';
+ const X=x=>((x-X0)*k).toFixed(1),Y=y=>((y-Y0)*k).toFixed(1),L=v=>(v*k).toFixed(1);
+ const R=(x,y,w,h,c,a='')=>`<rect x="${X(x)}" y="${Y(y)}" width="${L(w)}" height="${L(h)}" class="${c}" ${a}/>`;
+ const Ln=(x1,y1,x2,y2,c)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" class="${c}"/>`;
+ const T=(x,y,s,r=0,c='')=>`<text x="${X(x)}" y="${Y(y)}" class="lb ${c}"${r?` transform="rotate(${r} ${X(x)} ${Y(y)})"`:''}>${s}</text>`;
+ let o=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ht"/></pattern></defs>`;
+ o+=R(0.1,-1.12,5.6,0.92,'balc')+Ln(0.1,-1.12,5.7,-1.12,'rail')+T(2.9,-0.66,'Ban công');
+ o+=R(0,0,5.8,9.9,'floor');
+ for(let x=5.0;x>0;x-=0.8)o+=Ln(x,0,x,9.9,'tile');
+ for(let y=0.8;y<9.9;y+=0.8)o+=Ln(0,y,5.8,y,'tile');
+ const items=ITEMS[cur];
+ for(const it of items)if(it.t==='zone')o+=R(it.x,it.y,it.w,it.h,'z-'+it.z);
+ o+=R(2.32,5.95,1.14,3.95,'granite')+R(2.45,6.08,0.88,3.82,'floor');
+ o+=R(0,5.9,2.32,2.7,'hz')+R(0.22,6.12,1.88,2.26,'shaft')+Ln(0.22,6.12,2.1,8.38,'thin')+Ln(2.1,6.12,0.22,8.38,'thin');
+ o+=R(2.18,6.62,0.2,0.76,'floor')+Ln(2.28,6.62,2.28,7.38,'thin')+T(1.16,7.25,'Thang máy');
+ o+=R(0,8.6,2.32,1.3,'hz')+R(3.46,8.6,2.34,1.3,'hz')+T(4.63,9.05,'Thang bộ?')+T(4.63,9.45,'chưa khảo sát',0,'sm')+Ln(0,9.9,5.8,9.9,'dash');
+ o+=R(1.98,5.78,0.47,0.34,'wall')+R(5.6,6.0,0.2,0.32,'wall');
+ for(const [a,b] of [[-0.2,0.65],[1.25,1.75],[4.4,4.85],[5.45,6.0]])o+=R(a,-0.2,b-a,0.2,'wall');
+ for(const [a,b] of [[0.65,1.25],[4.85,5.45]])o+=Ln(a,-0.13,b,-0.13,'win')+Ln(a,-0.07,b,-0.07,'win');
+ o+=Ln(1.75,-0.1,4.4,-0.1,'win');for(let i=1;i<4;i++)o+=Ln(1.75+0.6625*i,-0.2,1.75+0.6625*i,0,'win');
+ o+=R(-0.2,-0.2,0.2,10.1,'wall')+R(5.8,-0.2,0.2,10.1,'wall');
+ o+=R(0,0.55,0.16,0.9,'ac')+R(5.64,3.85,0.16,0.9,'ac');
+ for(const [x,y] of [[0.07,1.3],[5.73,1.8],[5.73,4.3]])o+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${Math.max(3,0.07*k).toFixed(1)}" class="outlet"/>`;
+ const rr=Math.max(5,0.24*k);
+ for(const it of items){
+  if(it.t==='desk')o+=R(it.x,it.y,it.w,it.h,'desk');
+  else if(it.t==='chair')o+=`<circle cx="${X(it.x)}" cy="${Y(it.y)}" r="${rr.toFixed(1)}" class="chair"/>`;
+  else if(it.t==='table'||it.t==='sofa'||it.t==='cab'){o+=R(it.x,it.y,it.w,it.h,it.t,`rx="${it.t==='sofa'?(0.12*k).toFixed(1):2}"`);if(it.s)o+=T(it.x+it.w/2,it.y+it.h/2,it.s,it.r||0,'sm')}
+  else if(it.t==='glass')o+=Ln(it.x1,it.y1,it.x2,it.y2,'gl')+Ln(it.x1,it.y1,it.x2,it.y2,'gl2');
+  else if(it.t==='door'){const r=Math.hypot(it.ex-it.hx,it.ey-it.hy)*k;o+=Ln(it.hx,it.hy,it.ox,it.oy,'leaf')+`<path d="M${X(it.ex)} ${Y(it.ey)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${X(it.ox)} ${Y(it.oy)}" class="swing"/>`}
+  else if(it.t==='slide')o+=Ln(it.x-0.07,it.y1-0.8,it.x-0.07,it.y1+0.02,'gl')+Ln(it.x,it.y1,it.x,it.y2,'dash');
+ }
+ for(const it of items){
+  if(it.t==='text')o+=T(it.x,it.y,it.s,it.r||0,it.c||'');
+  else if(it.t==='dim')o+=Ln(it.x1,it.y,it.x2,it.y,'dim')+Ln(it.x1,it.y-0.1,it.x1,it.y+0.1,'dim')+Ln(it.x2,it.y-0.1,it.x2,it.y+0.1,'dim')+T((it.x1+it.x2)/2,it.y-0.25,it.s,0,'sm');
+  else if(it.t==='cam'){const a=it.a*Math.PI/180,l=0.95,p=(d)=>[it.x+l*Math.cos(a+d),it.y+l*Math.sin(a+d)];const [p1,p2]=[p(-0.5),p(0.5)];o+=`<path d="M${X(it.x)} ${Y(it.y)} L${X(p1[0])} ${Y(p1[1])} L${X(p2[0])} ${Y(p2[1])} Z" class="cone"/><circle cx="${X(it.x)}" cy="${Y(it.y)}" r="${Math.max(4,0.1*k).toFixed(1)}" class="cam"/>`+T(it.lx,it.ly,it.s,0,'red')}
+ }
+ o+=Ln(0,10.15,5.8,10.15,'dim')+Ln(0,10.05,0,10.25,'dim')+Ln(5.8,10.05,5.8,10.25,'dim')+T(2.9,10.15,'5,8 m (≈ 7¼ ô)');
+ o+=Ln(-0.5,0,-0.5,5.92,'dim')+Ln(-0.6,0,-0.4,0,'dim')+Ln(-0.6,5.92,-0.4,5.92,'dim')+T(-0.5,2.96,'6,0 m (≈ 7½ ô)',-90);
+ svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(box);addEventListener('resize',draw);
+/* budget: qty per [pa1,pa2,pa3], price per tier [economy,standard,premium] in million VND */
+const BUD=[
+ ['Bàn nhân viên 1,2 × 0,6 m kèm hộc di động',[10,6,8],[1.6,2.8,5]],
+ ['Ghế nhân viên',[10,6,8],[1,2.2,5.5]],
+ ['Vách ngăn bàn, máng đi dây',[10,6,8],[0.4,0.8,1.5]],
+ ['Bộ bàn ghế Giám đốc, tủ thấp',[0,1,0],[10,22,45]],
+ ['Bàn họp',[1,1,1],[2.5,5,10]],
+ ['Ghế họp',[4,6,4],[0.7,1.4,3]],
+ ['Sofa, bàn trà, ghế đơn tiếp khách',[0,0,1],[6,12,25]],
+ ['Vách kính cường lực 10 mm (m²)',[0,16,12.5],[1.1,1.5,2.2]],
+ ['Cửa kính và phụ kiện',[0,1,1],[3,5,9]],
+ ['Tủ hồ sơ, tủ cao',[2,2,1],[2.5,4.5,8]],
+ ['Góc pantry: kệ, cây nước, tủ lạnh mini',[1,1,1],[4,8,15]],
+ ['Rèm chống chói mặt tiền (m²)',[10,10,10],[0.35,0.6,1.2]],
+ ['Điện: ổ cắm, máng sàn, CB (trọn gói)',[1,1,1],[8,15,25]],
+ ['Mạng: router, switch, wifi, dây Cat6',[1,1,1],[5,10,20]],
+ ['Điều hòa bổ sung 9.000 BTU',[0,0,1],[8,11,16]],
+ ['Logo, cây xanh, trang trí',[1,1,1],[3,8,18]],
+ ['Thảm lót ghế, vận chuyển, vệ sinh',[1,1,1],[2,4,7]]
+];
+const OI={pa1:0,pa2:1,pa3:2},TIER=['Tiết kiệm','Tiêu chuẩn','Cao cấp'];
+const nf=v=>v.toLocaleString('vi-VN',{maximumFractionDigits:2});
+const total=(o,t)=>BUD.reduce((s,r)=>s+r[1][OI[o]]*r[2][t],0)*1.1;
+let bo='pa3',bt=1;
+function budget(){
+ const i=OI[bo];
+ $('#btab').innerHTML=BUD.filter(r=>r[1][i]).map(r=>`<tr><td>${r[0]}</td><td class="n">${nf(r[1][i])}</td><td class="n">${nf(r[2][bt])}</td><td class="n">${nf(Math.round(r[1][i]*r[2][bt]*10)/10)}</td></tr>`).join('')+`<tr><td>Dự phòng 10%</td><td></td><td></td><td class="n">${nf(Math.round(total(bo,bt)/11*10)/10)}</td></tr><tr><td><b>Tổng</b></td><td></td><td></td><td class="n"><b>${nf(Math.round(total(bo,bt)))}</b></td></tr>`;
+ $('#btot').textContent='≈ '+nf(Math.round(total(bo,bt)));
+ $('#bh').textContent=`Ngân sách ước tính: khoảng ${nf(Math.round(total(bo,bt)))} triệu đồng cho ${OPT[bo].name.split(' · ')[0]}, mức ${TIER[bt].toLowerCase()}`;
+ const mx=Math.max(...['pa1','pa2','pa3'].map(o=>total(o,2)));
+ $('#bbars').innerHTML=`<div class="lbl">So với các phương án khác, cùng mức ${TIER[bt].toLowerCase()}</div>`+['pa1','pa2','pa3'].map(o=>`<div class="bar${o===bo?' on':''}"><span>${o.toUpperCase()}</span><span class="tr"><i style="width:${(total(o,bt)/mx*100).toFixed(1)}%"></i></span><b>${nf(Math.round(total(o,bt)))} tr</b></div>`).join('');
+ for(const b of document.querySelectorAll('#sopt button'))b.setAttribute('aria-pressed',b.dataset.v===bo);
+ for(const b of document.querySelectorAll('#stier button'))b.setAttribute('aria-pressed',b.dataset.v==bt);
+}
+function detail(){
+ const d=OPT[cur],li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ let h=`<div class="dh"><h2 style="margin:0">${d.name}</h2>${d.pick?'<span class="pick">Đề xuất</span>':''}</div><div class="seat"><b>${d.big}</b><span>${d.unit}</span></div><p class="sub">${d.sub}</p><h3>${d.ok?'Bố trí':'Đọc được từ ảnh'}</h3>${li(d.list)}`;
+ if(d.ok)h+=`<div class="pc"><div class="ok"><h3>Được</h3>${li(d.ok)}</div><div class="no"><h3>Chưa được</h3>${li(d.no)}</div></div><p class="fit"><b>Hợp khi:</b> ${d.fit} Chi phí mức tiêu chuẩn khoảng <b class="nw">${nf(Math.round(total(cur,1)))} triệu đồng</b> (<a href="#ngan-sach">chi tiết</a>).</p>`;
+ $('#detail').innerHTML=h;
+ for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.o===cur);
+}
+function setOpt(o,push){
+ if(!OPT[o])return;cur=o;draw();detail();
+ if(OI[o]!==undefined){bo=o;budget()}
+ if(push&&location.hash!=='#'+o){try{history.replaceState(null,'','#'+o)}catch(e){try{location.hash=o}catch(e2){}}}
+ try{localStorage.setItem('vp-opt',o)}catch(e){}
+}
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>setOpt(b.dataset.o,1));
+$('.tabs').addEventListener('keydown',e=>{const ks=Object.keys(OPT),i=ks.indexOf(cur);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=ks[(i+(e.key==='ArrowRight'?1:3))%4];setOpt(n,1);$('#t-'+n).focus()}});
+for(const b of document.querySelectorAll('#sopt button'))b.addEventListener('click',()=>{bo=b.dataset.v;budget()});
+for(const b of document.querySelectorAll('#stier button'))b.addEventListener('click',()=>{bt=+b.dataset.v;budget()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(OPT[h])setOpt(h,0)});
+/* tables */
+const M=[['Chiều rộng thông thủy','≈ 5,8 m','≈ 7¼ ô','±0,2 m'],['Mặt tiền → mép sảnh thang máy','≈ 6,0 m','7 ô + ≈ 0,4 m','±0,2 m'],['Khối thang máy, tính từ tường trái','≈ 2,3–2,4 m','≈ 3 ô','±0,15 m'],['Sảnh viền đá đen','≈ 1,05 m','1 ô + 2 viền ≈ 13 cm','±5 cm'],['Từ sảnh tới tường phải','2,4 m','đúng 3 ô','±5 cm'],['Cửa ban công 4 cánh','≈ 2,6 m','','±0,2 m'],['Cửa sổ hẹp, mỗi bên','≈ 0,6 m','','±0,1 m'],['Hốc bên phải sảnh','≈ 2,4 × 2,6 m','3 ô × ?','chưa chắc'],['Điều hòa 1 / 2, cách mặt tiền','≈ 1,0 m / 4,3 m','','±0,3 m'],['Chiều cao trần','chưa đo được','','cần đo']];
+$('#mtab').innerHTML=M.map(r=>`<tr><td>${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td><td class="nw">${r[3]}</td></tr>`).join('');
+const CM=[['Chỗ làm việc','10','6 + phòng GĐ','8'],['Phòng kín','Không','Phòng GĐ kiêm họp 17 m²','Phòng họp 4–5 người'],['Tiếp khách','Góc họp mở ở hốc','Trong phòng GĐ','Sofa cạnh ban công'],['Lưu trữ','Tủ + máy in trước thang máy','Tủ, pantry ở hốc','1 tủ cao + hộc di động'],['Diện tích/người','≈ 4,0 m²','≈ 5,8 m²','≈ 5,0 m²'],['Vách kính','Không','≈ 16 m²','≈ 12,5 m²'],['Điều hòa','2 máy sẵn có','2 máy, mỗi khu 1','Sẵn có + 1 máy 9.000 BTU'],['Chi phí, mức tiêu chuẩn',...['pa1','pa2','pa3'].map(o=>`≈ ${nf(Math.round(total(o,1)))} triệu`)]];
+$('#ctab').innerHTML=CM.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===3?'hi':''}">${c}</td>`).join('')}</tr>`).join('');
+const TE=[['Điện','Cụm bàn giữa cách tường ≈ 0,8 m nên cần máng điện dẹt dán sàn hoặc cột điện từ trần. Mỗi chỗ ngồi: 2 ổ cắm và 1 cổng mạng. Kiểm tra CB tổng của tầng trước khi lắp thêm điều hòa.'],['Mạng','Router và switch đặt trong tủ cạnh thang máy. Một bộ phát wifi gắn trần ở giữa vùng chính là phủ đủ khoảng 40 m²; bàn cố định nên đi dây Cat6.'],['Điều hòa','40 m², 8–10 người và máy tính cần khoảng 24.000–28.000 BTU. Xem nhãn hai máy hiện có: nếu mỗi máy 12.000 BTU thì vừa đủ cho vùng chính; phòng họp kín ở hốc cần máy riêng.'],['Ánh sáng và rèm','Trần thả 60 × 60 đã có đèn panel. Mặt tiền nhiều kính nên lắp rèm cuốn hoặc sáo nhôm để chống chói; bàn luôn đặt vuông góc với mặt tiền như các phương án trên.'],['Sàn và tiếng ồn','Gạch bóng 80 × 80 dễ vang và xước: thảm lót dưới ghế xoay, một tấm thảm lớn ở góc tiếp khách, tấm tiêu âm vải trên vách ngăn cụm bàn.'],['Hợp đồng thuê','Hỏi chủ nhà trước khi khoan tường, dán máng sàn hay dựng vách kính, và ghi rõ điều kiện hoàn trả hiện trạng khi trả mặt bằng.']];
+$('#tech').innerHTML=TE.map(t=>`<div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+const GA=[['Chốt nhu cầu, đo lại bằng thước, chọn phương án',0,1],['Bản vẽ điện – mạng, chọn mẫu, lấy 2–3 báo giá',0.6,1.4],['Đặt sản xuất nội thất (thường 7–14 ngày)',1.8,2.0],['Thi công điện, mạng, vách kính, điều hòa, rèm',2.0,1.2],['Lắp nội thất, logo, cây xanh; thử mạng, máy in',3.2,0.9],['Vệ sinh, chuyển đồ, bắt đầu làm việc',4.2,0.8]];
+$('#gantt').innerHTML=`<div class="t hd"></div><div class="wk hd">${[1,2,3,4,5].map(w=>`<span>Tuần ${w}</span>`).join('')}</div>`+GA.map((g,i)=>`<div class="t">${g[0]}</div><div class="tk"><i class="${i===GA.length-1?'last':''}" style="left:${g[1]*20}%;width:${g[2]*20}%"></i></div>`).join('');
+let start=location.hash.slice(1);
+if(!OPT[start]){try{start=localStorage.getItem('vp-opt')}catch(e){start=null}}
+budget();setOpt(OPT[start]?start:'pa3',0);
+}
+</script>
+<style>
+#plan .floor{fill:var(--paper)}
+#plan .balc{fill:color-mix(in srgb,var(--blue) 6%,var(--bg))}
+#plan .rail{stroke:var(--blue);stroke-width:2;stroke-dasharray:2 4}
+#plan .tile{stroke:var(--blue);stroke-opacity:.2;stroke-width:1}
+#plan .wall{fill:var(--ink)}
+#plan .win{stroke:var(--blue);stroke-width:1.5}
+#plan .hz{fill:url(#hatch);stroke:var(--ink);stroke-width:1}
+#plan .ht{stroke:var(--mute);stroke-width:1;stroke-opacity:.55}
+#plan .shaft{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+#plan .thin{stroke:var(--ink);stroke-width:1}
+#plan .granite{fill:var(--granite)}
+#plan .dash{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4}
+#plan .ac{fill:var(--blue)}
+#plan .outlet{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+#plan .z-work{fill:var(--blue);fill-opacity:.07}
+#plan .z-meet{fill:var(--red);fill-opacity:.08}
+#plan .z-sup{fill:var(--ink);fill-opacity:.06}
+#plan .desk{fill:var(--paper);stroke:var(--ink);stroke-width:1.3}
+#plan .chair{fill:var(--blue)}
+#plan .table,#plan .sofa{fill:color-mix(in srgb,var(--red) 20%,var(--paper));stroke:var(--red);stroke-width:1.3}
+#plan .cab{fill:color-mix(in srgb,var(--ink) 12%,var(--paper));stroke:var(--ink);stroke-width:1}
+#plan .gl{stroke:var(--blue);stroke-width:4.5}
+#plan .gl2{stroke:var(--paper);stroke-width:1.5}
+#plan .leaf{stroke:var(--blue);stroke-width:2}
+#plan .swing{fill:none;stroke:var(--blue);stroke-width:1;stroke-dasharray:3 3}
+#plan .dim{stroke:var(--ink);stroke-width:1}
+#plan .cone{fill:var(--red);fill-opacity:.16;stroke:var(--red);stroke-width:1}
+#plan .cam{fill:var(--red)}
+#plan .lb{font-size:13px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+#plan .lb.sm{font-weight:500}
+#plan .lb.st{text-anchor:start}
+#plan .lb.en{text-anchor:end}
+#plan .lb.red{fill:var(--red)}
+</style>
+</body>
+</html>
