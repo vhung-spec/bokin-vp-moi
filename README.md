@@ -3,7 +3,7 @@
 `index.html` là bản kế hoạch bố trí văn phòng (mở trực tiếp bằng trình duyệt):
 
 - Mặt bằng hiện trạng vẽ theo tỉ lệ trên lưới ô gạch 80 × 80 cm, dựng lại từ 4 ảnh hiện trạng.
-- Ba phương án cho 12 nhân viên: PA1 mở hoàn toàn (14 chỗ, không phòng kín); PA2 12 chỗ + phòng Giám đốc ≈ 7,5 m² ở góc trái mặt tiền, khu bên phải xếp bàn dọc (đề xuất); PA3 giống PA2 nhưng khu bên phải xếp bàn thành hàng ngang (lối đi 0,9 m luôn thông, nhưng ngồi quay ra cửa sổ). Mật độ khoảng 3 m²/người. Mặt bằng có vẽ lối đi và bề rộng lối đi.
+- Ba phương án cho 12 nhân viên: PA1 mở hoàn toàn (14 chỗ, không phòng kín); PA2 12 chỗ + phòng Giám đốc ≈ 7,5 m² ở góc trái mặt tiền, khu bên phải xếp bàn dọc (đề xuất); PA3 giống PA2 nhưng khu bên phải ghép bàn thành 2 cụm 4 chỗ ngồi đối diện (8 chỗ, lối đi 0,9 m luôn thông, hốc không còn bàn làm việc, cần rèm chống chói). Mật độ khoảng 3 m²/người. Mặt bằng có vẽ lối đi và bề rộng lối đi.
 - So sánh, ngân sách ước tính theo 3 mức hoàn thiện, lưu ý kỹ thuật, lộ trình 5 tuần, danh sách câu hỏi cần chốt.
 
 Số đo chính (ước tính từ ảnh, sai số khoảng ±10–20 cm):
